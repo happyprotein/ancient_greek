@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patristički grčki</title>
+<meta name="claude:search" content="Interaktivni srpsko-starogrčki kurs za čitanje svetih otaca u originalu: lekcije gramatike od alfabeta do participa, kartice za reči s ponavljanjem u razmacima, vežbe oblika i čitanka otačkih tekstova s glosama reč po reč. Porfirno-zlatni vizantijski izgled s politoničkim grčkim. Slično aplikacijama za učenje jezika poput Ankija ili Duolinga, ali za patristički (koine) grčki.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5e1225">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grčki">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1d1416,#f2ebec);--mut:light-dark(#6b5c60,#b8a9ac);--line:light-dark(#e7dfe1,#3a2c30);--card:light-dark(#f8f5f5,#1e1619);--por:light-dark(#5e1225,#3d0c19);--por2:light-dark(#7a1a31,#5c1426);--gold:light-dark(#9a6a12,#e3b552);--goldb:#e3b552;--ok:light-dark(#1b6b38,#74d495);--bad:light-dark(#b3261e,#ff8f86);--okbg:light-dark(#e7f4ec,#16301f);--badbg:light-dark(#fbe9e7,#3a1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-ui=light]{color-scheme:light}:root[data-ui=dark]{color-scheme:dark}
+:root[data-ui=krem]{color-scheme:light;--bg:#f7f1e6;--ink:#2b1d15;--mut:#76665a;--line:#e3d6c0;--card:#efe5d3;--por:#5e1225;--por2:#7a1a31;--gold:#8a5d0e;--okbg:#e4eedc;--badbg:#f6e1da}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.gr,.greek{font-family:"Gentium Book Plus","Noto Serif","Times New Roman",serif;font-size:1.12em;line-height:1.45}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em}h3{margin-top:1.4em;font-size:19px}
+a{color:var(--gold)}button,.btn{font:600 15px Inter,sans-serif;background:var(--por);color:#fff;border:0;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{background:var(--por);color:#fff;position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
+.brand{font-weight:700;font-size:17px;color:#fff;text-decoration:none;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.brand .gr{color:var(--goldb);font-size:22px}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.tabs a{color:#f0dadf;text-decoration:none;padding:9px 12px;border-radius:7px;white-space:nowrap;font-weight:500;font-size:15px;flex:none}
+nav.tabs a.on{background:rgba(255,255,255,.14);color:#fff}
+.sync{font-size:12px;color:#e9c9d0;white-space:nowrap}
+@media(max-width:760px){header.top .wrap{gap:8px;padding:0 10px}.brand .bt,.sync{display:none}nav.tabs a{padding:9px 9px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#pocetna"><span class="gr">Ἑλληνικά</span> <span class="bt">Patristički grčki</span></a>
+  <nav class="tabs" id="tabs">
+    <a href="#pocetna" data-t="pocetna">Početna</a>
+    <a href="#lekcije" data-t="lekcije">Lekcije</a>
+    <a href="#reci" data-t="reci">Reči</a>
+    <a href="#vezbe" data-t="vezbe">Vežbe</a>
+    <a href="#citanka" data-t="citanka">Čitanka</a>
+    <a href="#podesavanja" data-t="podesavanja">Podešavanja</a>
+  </nav>
+  <span class="sync" id="sync"></span>
+</div></header>
+
+<style>
+.hero{background:var(--por);color:#fff;padding:36px 0 44px}
+.verse{font-size:clamp(40px,7.5vw,84px);color:var(--goldb);margin:0 0 10px;line-height:1.05}
+.hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 10px}
+.hero .lead{max-width:62ch;color:#f1dce1;font-size:17px;margin:0}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:-26px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.today .card{background:var(--bg);box-shadow:0 6px 24px rgba(40,0,10,.12)}
+.card h2{font-size:15px;font-weight:600;color:var(--mut);margin:0 0 4px}
+.num{font-size:46px;font-weight:700;line-height:1;margin:6px 0;color:var(--por2)}
+:root[data-theme=dark] .num{color:var(--goldb)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .num{color:var(--goldb)}}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--gold)}
+.path{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.path a{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);min-height:44px}
+.path .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card);border:1px solid var(--line)}
+.path .done .n{background:var(--por);color:#fff;border-color:var(--por)}
+.path small{display:block;color:var(--mut);font-size:13px}
+section.blk{padding:34px 0}
+</style>
+<main id="main"><section class="hero"><div class="wrap"><p class="verse gr">Ἐν ἀρχῇ ἦν ὁ λόγος</p><h1>Patristički grčki</h1><p class="lead">Učitavanje kursa…</p></div></section></main>
+
+<style>
+.lesson{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;padding:28px 0 60px}
+.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 90px);overflow:auto}
+.side a{display:block;padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--ink);font-size:14px}
+.side a.on{background:var(--card);font-weight:600;color:var(--por2)}.side a.ok::after{content:" ✓";color:var(--ok)}
+@media(max-width:900px){.lesson{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+.prose{max-width:76ch}.prose p,.prose li{font-size:16.5px}.prose ul,.prose ol{padding-left:22px}
+.tip{background:var(--card);border-left:4px solid var(--gold);padding:12px 16px;border-radius:0 8px 8px 0}
+.kicker{color:var(--gold);font-weight:600;font-size:14px;margin:0}
+.lesson h1{font-size:clamp(30px,4vw,44px);margin:.15em 0 .2em}
+.sub{color:var(--mut);margin:0 0 1em;font-size:17px}
+table{border-collapse:collapse;width:100%;margin:10px 0 18px}th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+table.mini{max-width:680px}
+.paras{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin:16px 0}
+.para{border:1px solid var(--line);border-radius:10px;padding:14px 16px 6px}.para h4{margin:0 0 6px;font-size:16px}.para h4 .gr{font-size:1.15em}
+.para td.gr,.para td .gr{cursor:pointer}.para td.gr:hover{color:var(--gold)}
+.wide{grid-column:1/-1}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 24px}
+.vrow{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.vrow .gr{font-size:1.25em;flex:none;cursor:pointer}.vrow .info{color:var(--mut);font-size:13px}
+.alph td.big{font-size:30px}
+</style>
+
+<style>
+.ex{max-width:760px;margin:0 auto;padding:30px 20px 60px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;text-align:center}
+.qcard .prompt{font-size:15px;color:var(--mut);margin:0 0 8px}
+.qcard .q{font-size:clamp(34px,7vw,58px);margin:4px 0 10px;line-height:1.15}
+.qcard .q.small{font-size:clamp(24px,4.5vw,34px)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:18px}
+.opts button{background:var(--bg);color:var(--ink);border:1px solid var(--line);justify-content:center;font-weight:500;font-size:17px;min-height:54px}
+.opts button.gr{font-size:22px;font-family:"Gentium Book Plus",serif}
+.opts button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.opts button.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:16px;padding:12px 14px;border-radius:8px;text-align:left}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--badbg);color:var(--bad)}
+.fb .gr{color:var(--ink)}
+.prog{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-bottom:8px}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.grades button{justify-content:center;flex-direction:column;gap:0;padding:8px 4px;font-size:15px}.grades small{font-weight:400;font-size:12px;opacity:.85}
+.grades .g1{background:#9b2a22}.grades .g2{background:#8a5a12}.grades .g3{background:var(--por)}.grades .g4{background:#1b6b38}
+.back{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.back .mean{font-size:24px;font-weight:600}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:18px 0}
+.pick button{flex-direction:column;align-items:flex-start;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:16px;min-height:96px}
+.pick button.on{border:2px solid var(--por2)}.pick button b{font-size:17px}.pick button span{font-weight:400;font-size:14px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
+.tl{color:var(--mut);font-size:15px;font-style:italic}
+</style>
+
+<style>
+.gkin{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.gkin input{font-family:"Gentium Book Plus",serif;font-size:24px;width:min(100%,360px);text-align:center}
+.pal{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:10px}
+.pal button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-width:42px;min-height:42px;padding:4px 8px;font-family:"Gentium Book Plus",serif;font-size:20px;justify-content:center;font-weight:400}
+.pal small{font-family:Inter;font-size:11px;color:var(--mut)}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+</style>
+
+<style>
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:30px;padding:28px 0 60px}
+@media(max-width:900px){.reader{grid-template-columns:minmax(0,1fr)}}
+.text{font-family:"Gentium Book Plus",serif;font-size:27px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:flex-start}
+.tok{display:inline-flex;flex-direction:column;align-items:center;cursor:pointer;border-radius:6px;padding:2px 3px}
+.tok:hover,.tok.on{background:var(--card);outline:1px solid var(--line)}.tok.on .w{color:var(--por2)}
+:root[data-theme=dark] .tok.on .w{color:var(--goldb)}
+.tok .gl,.tok .tr{font-family:Inter,sans-serif;font-size:12.5px;line-height:1.3;color:var(--mut);display:none;text-align:center;max-width:140px}
+.tok .tr{font-style:italic}
+.show-gl .tok .gl,.show-tr .tok .tr{display:block}
+.detail{position:sticky;top:76px;align-self:start}
+@media(max-width:900px){.detail{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;border-radius:14px 14px 0 0;max-height:46vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.25)}.detail.empty{display:none}}
+.detail .w{font-size:36px}.detail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0}.detail dt{color:var(--mut);font-size:14px}.detail dd{margin:0}
+.transl{margin-top:26px;font-size:18px;border-left:4px solid var(--gold);padding:6px 16px;display:none}.show-sr .transl{display:block}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;padding:6px 0 50px}
+.tlist a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px}
+.tlist a:hover{border-color:var(--por2)}.tlist .gr{font-size:20px;color:var(--por2);display:block;margin:6px 0}
+:root[data-theme=dark] .tlist .gr{color:var(--goldb)}
+.lvl{font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.toggles button{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:500}.toggles button[aria-pressed=true]{background:var(--por);color:#fff;border-color:var(--por)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:50;font-size:14px;max-width:90vw}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:60;padding:20px}.modal .card{max-width:460px;background:var(--bg)}
+textarea{width:100%;min-height:120px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px}
+.set{display:grid;gap:22px;max-width:720px;padding:28px 0 60px}.set label{display:block;font-weight:600;margin-bottom:6px}.set p.d{color:var(--mut);font-size:14px;margin:4px 0 0}
+.spk{background:transparent;color:var(--gold);border:1px solid var(--line);min-height:36px;padding:4px 10px;font-size:13px}
+.gw{cursor:pointer;border-radius:3px;text-decoration:underline dotted color-mix(in srgb,var(--gold) 45%,transparent);text-underline-offset:4px;text-decoration-thickness:1px}
+.gw:hover,.gw.on{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.nolex .gw{text-decoration:none}
+#pop{position:fixed;z-index:45;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 34px rgba(30,0,8,.28);padding:14px 16px;width:min(380px,92vw);max-height:62vh;overflow:auto;font-size:15px}
+#pop .ph{display:flex;align-items:center;gap:8px}#pop .ph .w{font-size:30px;flex:1;line-height:1.2}
+#pop .x{background:transparent;color:var(--mut);border:0;font-size:22px;min-height:36px;padding:0 6px}
+#pop .pe{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}#pop .pe p{margin:3px 0}
+#pop .sr{font-size:18px;font-weight:600}#pop .pf{color:var(--mut);font-size:14px}#pop .pn{background:var(--card);border-left:3px solid var(--gold);padding:8px 10px;border-radius:0 6px 6px 0;margin-top:8px!important;font-size:14.5px}
+@media(max-width:700px){#pop{left:0!important;right:0;bottom:0;top:auto!important;width:auto;border-radius:16px 16px 0 0;max-height:55vh}}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:22px 0 34px}
+</style>
+<footer><div class="wrap"><span id="foot">Napredak se čuva u ovom pregledaču.</span> Izgovor zvukom je novogrčki (vizantijski); transliteracija prati izbor u Podešavanjima.</div></footer>
+
+<script src="data-grammar.js"></script>
+<script src="data-vocab.js"></script>
+<script src="data-vocab2.js"></script>
+<script src="data-texts.js"></script>
+<script src="data-gloss.js"></script>
+<script src="lexicon.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
