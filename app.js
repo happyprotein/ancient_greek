@@ -349,6 +349,7 @@ function vHome() {
     <div class="card"><h2>Napredak</h2><p class="num">${nd}<span style="font-size:22px;color:var(--mut)"> / ${LESSONS.length}</span></p><div class="bar"><i style="width:${100 * nd / LESSONS.length}%"></i></div>
       <p>${learned} reči u ponavljanju${pct !== null ? ` · tačnost u vežbama ${pct}%` : ''}</p><a class="btn ghost" href="#vezbe">Vežbe</a></div>
   </section>
+  ${!onClaude && !isStandalone() ? `<section class="wrap" style="padding-top:20px"><div class="card"><b>Instalirajte aplikaciju na telefon</b> — radi i bez interneta.${installHelp()}</div></section>` : ''}
   <section class="wrap blk"><h2>Put kroz kurs</h2>
     <ol class="path">${LESSONS.map(l => `<li class="${S.done[l.n] ? 'done' : ''}"><a href="#lekcija-${l.n}"><span class="n">${l.n}</span><span>${esc(l.title)}<small>${esc(l.sub)}</small></span></a></li>`).join('')}</ol>
   </section>
@@ -644,6 +645,7 @@ function vSettings() {
   <div><label for="np">Novih reči dnevno</label><input id="np" type="number" min="0" max="60" value="${s.newPerDay}"><p class="d">15 je dobro za početak. Danas uvedeno: ${newToday()}.</p></div>
   <div><label><input type="checkbox" id="st" ${s.strict ? 'checked' : ''} style="min-height:auto"> Strogo ocenjivanje akcenata i spiritusa kod pisanja</label><p class="d">Isključeno: <span class="gr">αρχη</span> se prihvata za <span class="gr">ἀρχή</span>.</p></div>
   <div><label for="ui">Izgled</label><select id="ui"><option value="auto" ${s.ui === 'auto' ? 'selected' : ''}>Automatski (prati sistem)</option><option value="krem" ${s.ui === 'krem' ? 'selected' : ''}>Krem bijela</option><option value="light" ${s.ui === 'light' ? 'selected' : ''}>Bijela</option><option value="dark" ${s.ui === 'dark' ? 'selected' : ''}>Tamna</option></select></div>
+  <div><label>Instalacija na telefon</label>${installHelp()}</div>
   <div><label>Jezik objašnjenja</label><select disabled><option>Srpski</option><option>English (uskoro)</option></select></div>
   <div><label>Rezervna kopija napretka</label><p class="d">Napredak se čuva automatski. Ovde ga možete kopirati ili preneti ručno.</p>
     <div class="row"><button id="exp" class="ghost">Kopiraj napredak</button><button id="imp" class="ghost">Uvezi napredak</button><button id="rst" class="ghost" style="color:var(--bad)">Obriši sav napredak</button></div></div>
@@ -673,7 +675,20 @@ function modal(title, html, okLabel, onOk) {
 function applyUi() { const r = document.documentElement; if (S.set.ui && S.set.ui !== 'auto') r.dataset.ui = S.set.ui; else delete r.dataset.ui;
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = S.set.ui === 'dark' ? '#3d0c19' : '#5e1225'; }
 applyUi();
-// Instalacija na telefon (GitHub Pages i sl.): offline keš preko service workera
+// Instalacija na telefon
+let installEvt = null;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const onClaude = /claude\.ai|claudeusercontent/.test(location.hostname) || location.protocol === 'file:';
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (/^#?(pocetna)?$/.test(location.hash.replace('#', '')) || location.hash === '#podesavanja') route(); });
+function installHelp() {
+  if (isStandalone()) return '<p class="d">Aplikacija je već instalirana.</p>';
+  if (onClaude) return '<p class="d">Iz Claudea se aplikacija ne može instalirati. Otvorite njenu GitHub Pages adresu (npr. vaše-ime.github.io/patristicki-grcki) u Chromeu na Androidu ili u Safariju na iPhoneu.</p>';
+  if (installEvt) return '<button id="instBtn">Instaliraj aplikaciju</button>';
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) return '<p class="d">iPhone: u Safariju dodirnite dugme <b>Dijeli</b> (kvadrat sa strelicom), pa <b>Dodaj na početni ekran</b>.</p>';
+  return '<p class="d">Android: u Chromeu otvorite meni <b>⋮</b> (gore desno) i izaberite <b>Instaliraj aplikaciju</b> ili <b>Dodaj na početni ekran</b>. Ako stavke nema, osvežite stranicu jednom pa pogledajte ponovo.</p>';
+}
+document.addEventListener('click', async e => { if (e.target.closest('#instBtn') && installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (er) {} installEvt = null; route(); } });
+// offline keš preko service workera
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude\.ai|claudeusercontent/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 const h = window.claude && window.claude.hot;
 if (h && h.snapshot) h.snapshot(() => ({ hash: location.hash }));
